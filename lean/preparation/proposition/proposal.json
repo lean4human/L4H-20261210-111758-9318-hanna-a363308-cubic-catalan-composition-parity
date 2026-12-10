@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(C(x)\\in\\mathbb{Z}[[x]]\\) be the ordinary generating series of the Catalan numbers, specified by \\(C(0)=1\\) and \\(C(x)=1+xC(x)^2\\).",
+      "id": "catalan-series",
+      "lean_fragment": "  let C : PowerSeries ℤ := PowerSeries.mk (fun n => (catalan n : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define the coefficients \\(a(n)\\) of OEIS A363308 by\n\n\\[\nA(x)=C\\bigl(xC(x)^3\\bigr)=\\sum_{n\\ge 0}a(n)x^n.\n\\]",
+      "id": "cubic-composition-and-coefficients",
+      "lean_fragment": "  let A : PowerSeries ℤ := C.subst (PowerSeries.X * C ^ 3)\n  ∀ n : ℕ, Odd (PowerSeries.coeff n A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The composition is in \\(\\mathbb{Z}[[x]]\\). The inner series \\(xC(x)^3\\) has zero constant term.",
+      "id": "zero-constant-inner-series",
+      "lean_fragment": "  let A : PowerSeries ℤ := C.subst (PowerSeries.X * C ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer \\(n\\ge 0\\), \\(a(n)\\) is odd if and only if \\(n=0\\) or \\(n=2^k\\) for some integer \\(k\\ge 0\\).",
+      "id": "universal-parity-equivalence",
+      "lean_fragment": "  ∀ n : ℕ, Odd (PowerSeries.coeff n A) ↔ (n = 0 ∨ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices include \\(n=0\\), and \\(k=0\\) gives the power \\(2^0=1\\).",
+      "id": "zero-index-and-zero-exponent",
+      "lean_fragment": "(n = 0 ∨ ∃ k : ℕ, n = 2 ^ k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b73ab7873101f2bcdc6198f3846773c5e65f66aa",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean declaration expresses the full two-way parity classification as one proposition over all natural indices, including zero.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A363308. The later formal proof is credited separately to TrureTuring at its pinned declaration hanna_conjecture.",
+      "motivation": "The OEIS conjecture identifies the exact support modulo two of the coefficients of a cubic input composed into the ordinary Catalan series.",
+      "statement": "Let \\(C(x)\\in\\mathbb{Z}[[x]]\\) be the ordinary generating series of the Catalan numbers, specified by \\(C(0)=1\\) and \\(C(x)=1+xC(x)^2\\). Define the coefficients \\(a(n)\\) of OEIS A363308 by\n\n\\[\nA(x)=C\\bigl(xC(x)^3\\bigr)=\\sum_{n\\ge 0}a(n)x^n.\n\\]\n\nProve that for every integer \\(n\\ge 0\\), \\(a(n)\\) is odd if and only if \\(n=0\\) or \\(n=2^k\\) for some integer \\(k\\ge 0\\).",
+      "title": "Hanna’s cubic Catalan composition parity conjecture (OEIS A363308)"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题把所有自然数下标上的系数奇偶性写成同一个双向等价，原样保留零下标和全部二的幂。",
+      "credit": "原猜想见 Paul D. Hanna 署名的 OEIS A363308 条目。后续形式化证明归于 TrureTuring 的固定声明 hanna_conjecture。",
+      "motivation": "这条 OEIS 猜想刻画把三次内层级数代入普通卡特兰生成级数之后，哪些次数的系数在模二下恰好非零。",
+      "statement": "设 \\(C(x)\\in\\mathbb{Z}[[x]]\\) 为卡特兰数的普通生成级数，由 \\(C(0)=1\\) 与 \\(C(x)=1+xC(x)^2\\) 确定。令 OEIS A363308 的数列 \\(a(n)\\) 为下式中 \\(x^n\\) 的系数。\n\n\\[\nA(x)=C\\bigl(xC(x)^3\\bigr)=\\sum_{n\\ge 0}a(n)x^n.\n\\]\n\n证明对每个非负整数 \\(n\\)，\\(a(n)\\) 是奇数当且仅当 \\(n=0\\)，或存在非负整数 \\(k\\) 使 \\(n=2^k\\)。",
+      "title": "Hanna 关于三次卡特兰复合级数系数奇偶性的猜想（OEIS A363308）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111758-9318-hanna-a363308-cubic-catalan-composition-parity",
+  "review_scope": {
+    "boundary_cases": "The explicit n = 0 disjunct agrees with a(0) = 1 in the source. The allowed exponent k = 0 gives n = 1, and the source expansion has coefficient a(1) = 1.",
+    "correspondence": {
+      "conclusion": "For each natural index n, the target asserts both implications between integer oddness of the coefficient and the disjunction of n = 0 with n = 2^k for some natural k.",
+      "correspondence": "PowerSeries.mk with integer casts of catalan n defines C. Substitution into that C defines A. PowerSeries.coeff returns the same ordinary integer coefficient a(n) that occurs in the OEIS equivalence.",
+      "definitions": "Take the usual Catalan series over the integers. Its constant term is one, and its functional equation is C = 1 + xC². Set A to the formal substitution of xC³ into C and take ordinary coefficients.",
+      "hypotheses": "The target fixes C and A by local definitions. Multiplication by X gives X times C cubed constant coefficient zero, so its use as the inner series has the required formal meaning for this fixed input.",
+      "reviewer": "site-review-Z6wOEZpCxjc_AiLDp6i0eyaBLZGDrX389wXYttB4_g4",
+      "scope": "The single proposition covers the full positive-input cubic-Catalan conjecture from the second Comments paragraph. The first Comments paragraph states a separate comparison identity for the negative input.",
+      "source_statement": "The second Comments paragraph of Paul D. Hanna’s OEIS A363308 asserts that the coefficient a(n) is odd exactly when n is zero or a power of two. The Name, Offset and Formula specify the sequence and the index domain."
+    },
+    "dependencies": "The frozen target imports Mathlib, using integer power series, ordinary coefficients, substitution, the Catalan numbers and integer oddness. The pinned TrureTuring declaration is the separate cited proof.",
+    "domains": "All series have coefficients in ℤ. Both the index n and the exponent k range over ℕ, representing the nonnegative integer ranges in the manuscript.",
+    "nonvacuity": "The ordinary Catalan generating series is fixed coefficientwise. The formal substitution is defined because its inner series has zero constant coefficient, and the equivalence applies to every natural index.",
+    "preparer": "site-publication-b73ab7873101f2bcdc6198f3846773c5e65f66aa",
+    "reviewer": "site-review-Z6wOEZpCxjc_AiLDp6i0eyaBLZGDrX389wXYttB4_g4",
+    "source_sha256": "5ad0d97f185a715cad2b0e2c47da1db6ef1740e76dbc6674b1a316a274f97626",
+    "target_digest": "8bbbe2fda8986fcc93a63ca61e4e2ed555315534d542ee41efa074ba7a6fd2f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A363308, Comments (%C), second paragraph, “Conjecture: a(n) is odd iff n is a power of 2 or n = 0.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna formulated the conjecture in OEIS A363308. TrureTuring proved the full parity equivalence at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 in D5.S1.Recurrence.Invariants.CatalanCubicCompositionParity.hanna_conjecture.",
+    "revision": "b73ab7873101f2bcdc6198f3846773c5e65f66aa",
+    "sha256": "5ad0d97f185a715cad2b0e2c47da1db6ef1740e76dbc6674b1a316a274f97626"
+  },
+  "source_digest": "5ad0d97f185a715cad2b0e2c47da1db6ef1740e76dbc6674b1a316a274f97626",
+  "sources": {
+    "README.md": {
+      "sha256": "5ad0d97f185a715cad2b0e2c47da1db6ef1740e76dbc6674b1a316a274f97626"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let C : PowerSeries ℤ := PowerSeries.mk (fun n => (catalan n : ℤ))\n  let A : PowerSeries ℤ := C.subst (PowerSeries.X * C ^ 3)\n  ∀ n : ℕ, Odd (PowerSeries.coeff n A) ↔ (n = 0 ∨ ∃ k : ℕ, n = 2 ^ k)\n",
+    "state": "preparing",
+    "target_digest": "8bbbe2fda8986fcc93a63ca61e4e2ed555315534d542ee41efa074ba7a6fd2f0"
+  },
+  "target_id": "proposition"
+}
