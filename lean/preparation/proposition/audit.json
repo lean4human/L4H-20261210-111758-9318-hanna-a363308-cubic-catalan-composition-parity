@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The constant term is the integer cast of catalan zero, hence one, in agreement with the manuscript and the source expansion of C.",
+      "clause": "catalan-series",
+      "conclusion": "The series used in the theorem is the ordinary integer Catalan generating series appearing in the OEIS Name and Example.",
+      "definitions": "The nth coefficient is the integer cast of Mathlib catalan n. The pinned upstream catalan_equation verifies the same functional equation, with the constant coefficient given by catalan zero.",
+      "dependencies": "Mathlib supplies catalan, integer casts and PowerSeries.mk. The separate upstream catalan_equation at lines 22–25 identifies the same series with the manuscript recurrence.",
+      "hypotheses": "The source prescribes the ordinary Catalan series. The Lean let binds this series directly, with no extra premise to assume about a free parameter C.",
+      "nonvacuity": "The integer cast of each Catalan number is defined for each natural degree and specifies an actual formal series over ℤ.",
+      "quantifiers": "The series is fixed before the theorem binds n. Its degree variables range over all natural numbers when PowerSeries.mk supplies coefficients.",
+      "scope_and_credit": "This clause fixes the standard Catalan convention used in Hanna’s A363308 entry, including its degree-zero term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient of the composed series equals C(0), so the coefficient extraction includes the source value a(0) = 1.",
+      "clause": "cubic-composition-and-coefficients",
+      "conclusion": "The coefficient tested for oddness belongs to C(xC(x)^3), the positive-input composition of Formula (1) with the ordinary coefficient convention in the same Formula section.",
+      "definitions": "The ordinary coefficient of A at n is PowerSeries.coeff n A, with A given by substituting X times C cubed into the outer C.",
+      "dependencies": "The frozen target uses PowerSeries.X, multiplication, natural powers, subst and coeff from Mathlib. The upstream generatingSeries and a unfold to the same operations.",
+      "hypotheses": "The leading factor X makes the inner series admissible for formal substitution over the integers. The coefficient ring remains ℤ after substituting.",
+      "nonvacuity": "The fixed inner series has zero constant coefficient, making each coefficient of the formal composition a finite coefficientwise sum.",
+      "quantifiers": "The fixed series A is formed once, and the ordinary coefficient is taken at the same arbitrary natural index n bound in the proposition.",
+      "scope_and_credit": "The matching source coordinates are the OEIS Name and Formula (1). The source also lists a negative-input identity as a comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissibility condition accounts for the constant term of A, which is C(0) = 1 at the zero-degree index.",
+      "clause": "zero-constant-inner-series",
+      "conclusion": "The subst expression at this inner input has the intended formal composition meaning and stays in the integer coefficient ring.",
+      "definitions": "The coefficient of degree zero of X times C cubed is zero because the constant-coefficient map is multiplicative and sends X to zero.",
+      "dependencies": "The condition uses Mathlib’s constant-coefficient and power-series substitution operations. The pinned source makes the condition explicit at lines 34–35.",
+      "hypotheses": "Zero constant coefficient follows from the written definition of the inner series. It is automatically satisfied for the source object, so no extra antecedent is needed in the Lean proposition.",
+      "nonvacuity": "The substituted integer power series is well defined for this particular input because X times C cubed belongs to the series with zero constant coefficient.",
+      "quantifiers": "The zero-constant condition concerns the single fixed substitution input in the let definition and is independent of the later quantified index n.",
+      "scope_and_credit": "This clause explains the defined substitution from Hanna’s sequence and preserves the full index domain of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The disjunction explicitly includes n = 0. The existential exponent ranges over all naturals, so k = 0 gives n = 1.",
+      "clause": "universal-parity-equivalence",
+      "conclusion": "The Lean ↔ states both that every odd coefficient has a permitted index and that every permitted index has an odd coefficient. This is the iff in Comments paragraph two.",
+      "definitions": "Odd refers to the ordinary integer coefficient of the fixed power series A. The right side uses natural equality, disjunction and exponentiation of the natural number two.",
+      "dependencies": "Mathlib provides Odd and ordinary coefficients over ℤ. The pinned hanna_conjecture has the same quantifiers and equivalence after unfolding its definitions.",
+      "hypotheses": "The fixed Catalan series and its admissible substitution are the only constructions needed. The equivalence has no antecedent restricting the natural index n.",
+      "nonvacuity": "The equivalence compares fully determined propositions at every natural index, and the source expansion exhibits both odd and even coefficients.",
+      "quantifiers": "Lean universally binds n : ℕ outside the equivalence and existentially binds k : ℕ inside its power-of-two disjunct. The two binders match the source’s nonnegative index and exponent.",
+      "scope_and_credit": "Hanna’s Comments paragraph two is the source of the conjecture. The pinned TrureTuring theorem supplies a later formal proof of precisely the full equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Formula (3) records a(0) = 1, and the first two terms of the source Example are 1 + x, confirming a(1) = 1.",
+      "clause": "zero-index-and-zero-exponent",
+      "conclusion": "The right side of the equivalence includes both n = 0 and n = 1. The left side thus asserts oddness of both corresponding integer coefficients.",
+      "definitions": "The explicit equality n = 0 is the first disjunct. The exponent k = 0 in the second disjunct gives the natural equality n = 2^0 = 1.",
+      "dependencies": "Lean’s ℕ and natural exponentiation give the boundary of the index range and the identity 2^0 = 1. PowerSeries.coeff includes degree zero.",
+      "hypotheses": "The manuscript records the two boundary values as part of the permitted ranges. Both are retained in Lean without separate assumptions on the indices.",
+      "nonvacuity": "The cases n = 0 and n = 1 are genuinely present in the ordinary expansion, and at each case the stated coefficient is the odd integer one.",
+      "quantifiers": "The universal natural index includes zero, and the separate existential natural exponent also includes zero in its domain.",
+      "scope_and_credit": "Hanna explicitly lists n = 0 in Comments paragraph two. Including k = 0 makes the standard first power of two explicit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c71f38fb619d342f98f6d5ada6aa2eefb1cdc1647b8b66bfcb3fe44a064be24",
+  "repository": "lean4human/L4H-20261210-111758-9318-hanna-a363308-cubic-catalan-composition-parity",
+  "reviewer_operation": "site-review-Z6wOEZpCxjc_AiLDp6i0eyaBLZGDrX389wXYttB4_g4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full OEIS entry and its pinned dossier identify one parity conjecture in Comments paragraph two. The frozen clauses account for the Catalan series from Name, the ordinary positive-input composition from Formula (1), admissibility of substitution, both implications of the universal parity criterion, and both boundary indices. The comparison identity in Comments paragraph one, other formulas, and sequence cross-references are stated data. The author credit follows the OEIS entry, and the later TrureTuring proof is separately cited.",
+  "source_digest": "5ad0d97f185a715cad2b0e2c47da1db6ef1740e76dbc6674b1a316a274f97626",
+  "target_id": "proposition"
+}
