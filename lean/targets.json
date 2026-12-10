@@ -24,6 +24,30 @@
           "value": "这条猜想精确刻画 \\(C(xC(x)^3)\\) 中哪些次数的系数在模 2 后非零。"
         }
       },
+      "review": {
+        "boundary_cases": "The explicit n = 0 disjunct agrees with a(0) = 1 in the source. The allowed exponent k = 0 gives n = 1, and the source expansion has coefficient a(1) = 1.",
+        "correspondence": {
+          "conclusion": "For each natural index n, the target asserts both implications between integer oddness of the coefficient and the disjunction of n = 0 with n = 2^k for some natural k.",
+          "correspondence": "PowerSeries.mk with integer casts of catalan n defines C. Substitution into that C defines A. PowerSeries.coeff returns the same ordinary integer coefficient a(n) that occurs in the OEIS equivalence.",
+          "definitions": "Take the usual Catalan series over the integers. Its constant term is one, and its functional equation is C = 1 + xC². Set A to the formal substitution of xC³ into C and take ordinary coefficients.",
+          "hypotheses": "The target fixes C and A by local definitions. Multiplication by X gives X times C cubed constant coefficient zero, so its use as the inner series has the required formal meaning for this fixed input.",
+          "reviewer": "site-review-Z6wOEZpCxjc_AiLDp6i0eyaBLZGDrX389wXYttB4_g4",
+          "scope": "The single proposition covers the full positive-input cubic-Catalan conjecture from the second Comments paragraph. The first Comments paragraph states a separate comparison identity for the negative input.",
+          "source_statement": "The second Comments paragraph of Paul D. Hanna’s OEIS A363308 asserts that the coefficient a(n) is odd exactly when n is zero or a power of two. The Name, Offset and Formula specify the sequence and the index domain."
+        },
+        "dependencies": "The frozen target imports Mathlib, using integer power series, ordinary coefficients, substitution, the Catalan numbers and integer oddness. The pinned TrureTuring declaration is the separate cited proof.",
+        "domains": "All series have coefficients in ℤ. Both the index n and the exponent k range over ℕ, representing the nonnegative integer ranges in the manuscript.",
+        "evidence": {
+          "audit_sha256": "71d86568db172ebad421acb02aa3591eebda2b0c878db07c6375fc9f8579fa5e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c71f38fb619d342f98f6d5ada6aa2eefb1cdc1647b8b66bfcb3fe44a064be24"
+        },
+        "nonvacuity": "The ordinary Catalan generating series is fixed coefficientwise. The formal substitution is defined because its inner series has zero constant coefficient, and the equivalence applies to every natural index.",
+        "preparer": "site-publication-b73ab7873101f2bcdc6198f3846773c5e65f66aa",
+        "reviewer": "site-review-Z6wOEZpCxjc_AiLDp6i0eyaBLZGDrX389wXYttB4_g4",
+        "source_sha256": "5ad0d97f185a715cad2b0e2c47da1db6ef1740e76dbc6674b1a316a274f97626",
+        "target_digest": "8bbbe2fda8986fcc93a63ca61e4e2ed555315534d542ee41efa074ba7a6fd2f0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "b73ab7873101f2bcdc6198f3846773c5e65f66aa",
         "sha256": "5ad0d97f185a715cad2b0e2c47da1db6ef1740e76dbc6674b1a316a274f97626"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8bbbe2fda8986fcc93a63ca61e4e2ed555315534d542ee41efa074ba7a6fd2f0"
     }
   }
