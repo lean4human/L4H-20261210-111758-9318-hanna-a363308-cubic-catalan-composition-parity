@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-111758-9318-hanna-a363308-cubic-catalan-composition-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(C(x)\\in\\mathbb{Z}[[x]]\\) be the ordinary generating series of the Catalan numbers, specified by \\(C(0)=1\\) and \\(C(x)=1+xC(x)^2\\). Define the coefficients \\(a(n)\\) of OEIS A363308 by\n\n\\[\nA(x)=C\\bigl(xC(x)^3\\bigr)=\\sum_{n\\ge 0}a(n)x^n.\n\\]\n\nProve that for every integer \\(n\\ge 0\\), \\(a(n)\\) is odd if and only if \\(n=0\\) or \\(n=2^k\\) for some integer \\(k\\ge 0\\).",
+          "title": "Hanna’s cubic Catalan composition parity conjecture (OEIS A363308)",
+          "value": "The conjecture identifies exactly which coefficients of \\(C(xC(x)^3)\\) are nonzero after reduction modulo two."
+        },
+        "zh": {
+          "statement": "设 \\(C(x)\\in\\mathbb{Z}[[x]]\\) 为卡特兰数的普通生成级数，由 \\(C(0)=1\\) 与 \\(C(x)=1+xC(x)^2\\) 确定。令 OEIS A363308 的数列 \\(a(n)\\) 为下式中 \\(x^n\\) 的系数。\n\n\\[\nA(x)=C\\bigl(xC(x)^3\\bigr)=\\sum_{n\\ge 0}a(n)x^n.\n\\]\n\n证明对每个非负整数 \\(n\\)，\\(a(n)\\) 是奇数当且仅当 \\(n=0\\)，或存在非负整数 \\(k\\) 使 \\(n=2^k\\)。",
+          "title": "Hanna 关于三次卡特兰复合级数系数奇偶性的猜想（OEIS A363308）",
+          "value": "这条猜想精确刻画 \\(C(xC(x)^3)\\) 中哪些次数的系数在模 2 后非零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A363308, Comments (%C), second paragraph, “Conjecture: a(n) is odd iff n is a power of 2 or n = 0.”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna formulated the conjecture in OEIS A363308. TrureTuring proved the full parity equivalence at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 in D5.S1.Recurrence.Invariants.CatalanCubicCompositionParity.hanna_conjecture.",
+        "revision": "b73ab7873101f2bcdc6198f3846773c5e65f66aa",
+        "sha256": "5ad0d97f185a715cad2b0e2c47da1db6ef1740e76dbc6674b1a316a274f97626"
+      },
+      "state": "preparing",
+      "target_digest": "8bbbe2fda8986fcc93a63ca61e4e2ed555315534d542ee41efa074ba7a6fd2f0"
+    }
+  }
 }
